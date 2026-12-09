@@ -3,6 +3,6 @@
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
-  "scripts": { "validate": "node scripts/validate.mjs" },
+  "scripts": { "validate": "node scripts/validate.mjs", "index": "node scripts/index.mjs" },
   "devDependencies": { "ajv": "^8.17.1", "yaml": "^2.6.0" }
 }

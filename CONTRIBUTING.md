@@ -3,13 +3,13 @@
 A model is a folder under `models/`, named in lower case words joined by hyphens, such as `togaf-content` or `archimate-application-layer`. It holds:
 
 - `model.yaml` (or `model.json`): the metamodel, in Flow's [metamodel file format](https://github.com/flow-ea/Flow/blob/main/docs/metamodel-format.md). Start it with `# yaml-language-server: $schema=../../schema/metamodel.schema.json` so that editors can check it.
-- `README.md`: what the model is for, where it comes from, what each diagram type shows, and anything a person should know before importing it.
+- `README.md`: a `# Title` heading, then a one-sentence summary of at most 200 characters, which Flow shows in its list of models. After that, what the model is for, where it comes from, what each diagram type shows, and anything a person should know before importing it.
 
-The simplest way to write one is to build it in Flow and export it from **Settings** > **Metamodel** > **Templates and files** > **Import and export**. An exported file writes out every setting, so you can remove any that only repeat a default.
+The simplest way to write one is to build it in Flow and export it from **Settings** > **Metamodel** > **Import and export**. An exported file writes out every setting, so you can remove any that only repeat a default.
 
 ## Before opening a pull request
 
-1. Run `npm install` and `npm run validate`. Continuous integration runs the same check.
+1. Run `npm install`, `npm run index` and `npm run validate`, and commit the updated `index.json`. Continuous integration runs the same check.
 2. Import the model into an empty organisation in Flow, and check that it is accepted and that its diagram types draw sensibly.
 3. Say in the pull request which version of Flow you tested with.
 

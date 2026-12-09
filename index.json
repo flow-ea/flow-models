@@ -1,0 +1,29 @@
+{
+  "indexVersion": 1,
+  "models": [
+    {
+      "name": "enterprise-basics",
+      "title": "Enterprise basics",
+      "summary": "A small starting point for describing an organisation's applications and what they support.",
+      "file": "models/enterprise-basics/model.yaml",
+      "format": "yaml",
+      "readme": "models/enterprise-basics/README.md",
+      "schemaVersion": 1,
+      "objectTypes": 3,
+      "relationshipTypes": 4,
+      "diagramTypes": 2
+    },
+    {
+      "name": "leanix-v4",
+      "title": "LeanIX v4",
+      "summary": "The 12 fact sheet types of the SAP LeanIX meta model v4, with their subtypes and relations, plus five diagram types.",
+      "file": "models/leanix-v4/model.yaml",
+      "format": "yaml",
+      "readme": "models/leanix-v4/README.md",
+      "schemaVersion": 1,
+      "objectTypes": 35,
+      "relationshipTypes": 45,
+      "diagramTypes": 5
+    }
+  ]
+}

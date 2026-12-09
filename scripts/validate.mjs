@@ -5,6 +5,7 @@ import Ajv from 'ajv';
 import { parse } from 'yaml';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { INDEX_FILE, SUMMARY_MAX, indexText, readmeParts } from './index.mjs';
 
 const schema = JSON.parse(readFileSync('schema/metamodel.schema.json', 'utf8'));
 const check = new Ajv({ allErrors: true, strict: false }).compile(schema);
@@ -16,6 +17,13 @@ for (const dir of readdirSync('models', { withFileTypes: true }).filter((d) => d
   const files = ['model.yaml', 'model.json'].filter((f) => existsSync(join('models', model, f)));
   if (files.length !== 1) { fail(model, 'needs exactly one model.yaml or model.json'); continue; }
   if (!existsSync(join('models', model, 'README.md'))) fail(model, 'needs a README.md');
+  else {
+    // Flow lists models by the README's title and first paragraph, so both must be there and the summary short.
+    const { title, summary } = readmeParts(readFileSync(join('models', model, 'README.md'), 'utf8'));
+    if (!title) fail(model, 'README.md needs a "# Title" heading');
+    if (!summary) fail(model, 'README.md needs a paragraph after its title, which Flow shows as the summary');
+    else if (summary.length > SUMMARY_MAX) fail(model, `README.md's first paragraph is Flow's summary, and must be at most ${SUMMARY_MAX} characters (it is ${summary.length})`);
+  }
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(model)) fail(model, 'folder names are lower case words joined by hyphens');
 
   let doc;
@@ -65,4 +73,9 @@ for (const dir of readdirSync('models', { withFileTypes: true }).filter((d) => d
   }
   if (!failed) console.log(`${model}: ok`);
 }
+// Flow reads index.json to list the models, so it must match them.
+if (!existsSync(INDEX_FILE) || readFileSync(INDEX_FILE, 'utf8') !== indexText()) {
+  failed = true;
+  console.error(`${INDEX_FILE} is out of date. Run npm run index and commit it`);
+} else console.log(`${INDEX_FILE}: ok`);
 process.exit(failed ? 1 : 0);
