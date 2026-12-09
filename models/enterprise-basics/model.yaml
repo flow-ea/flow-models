@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=../../schema/metamodel.schema.json
+# Enterprise basics: Applications, business capabilities and technologies, with a lifecycle and two diagram types.
+schemaVersion: 1
+root:
+  name: Object
+  pluralName: Objects
+  description: ""
+  statuses:
+    - name: Proposed
+      colour: "#6b7280"
+    - name: Live
+      colour: "#16a34a"
+    - name: Deprecated
+      colour: "#d97706"
+    - name: Retired
+      colour: "#dc2626"
+objectTypes:
+  - name: Application
+    pluralName: Applications
+    description: A software system that the organisation runs or buys.
+    icon: app
+    colour: "#2563eb"
+    shape: rounded
+    attributes:
+      - name: Owner
+        type: user
+      - name: Criticality
+        type: single_select
+        defaultValue: Medium
+        options:
+          - Low
+          - Medium
+          - High
+      - name: Documentation
+        type: url
+  - name: Business Capability
+    pluralName: Business Capabilities
+    description: Something the business is able to do.
+    icon: layers
+    colour: "#7c3aed"
+    shape: rectangle
+    attributes:
+      - name: Strategic importance
+        type: single_select
+        options:
+          - Commodity
+          - Enabling
+          - Differentiating
+  - name: Technology
+    pluralName: Technologies
+    description: A product, platform or framework that applications are built on.
+    icon: cpu
+    colour: "#0d9488"
+    shape: hexagon
+    attributes:
+      - name: End of support
+        type: date
+relationshipTypes:
+  - name: supports
+    inverseName: is supported by
+    description: ""
+    source: Application
+    target: Business Capability
+    direction: directed
+    cardinality: many_to_many
+    lineStyle: solid
+  - name: realises
+    inverseName: is realised by
+    description: ""
+    source: Application
+    target: Business Capability
+    direction: directed
+    cardinality: many_to_many
+    lineStyle: solid
+  - name: runs on
+    inverseName: hosts
+    description: ""
+    source: Application
+    target: Technology
+    direction: directed
+    cardinality: many_to_many
+    lineStyle: solid
+  - name: integrates with
+    inverseName: integrates with
+    description: ""
+    source: Application
+    target: Application
+    direction: bidirectional
+    cardinality: many_to_many
+    lineStyle: solid
+    attributes:
+      - name: Protocol
+        type: text
+diagramTypes:
+  - name: Application landscape
+    description: How applications connect and what they run on.
+    renderer: graph
+    defaultLayout: layered
+    showLegend: true
+    objectTypes:
+      - Application
+      - Technology
+  - name: Capability map
+    description: Which applications support each capability.
+    renderer: graph
+    defaultLayout: grid
+    showLegend: true
+    objectTypes:
+      - Application
+      - Business Capability
